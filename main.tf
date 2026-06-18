@@ -1,21 +1,18 @@
-terraform {
-  required_providers {
-    kamatera = {
-      source = "Kamatera/kamatera"
-    }
-  }
-}
-
+# Kamatera provider.
+#
+# Authentication is read from the environment — export these before running:
+#   export KAMATERA_API_CLIENT_ID="<your client id>"
+#   export KAMATERA_API_SECRET="<your secret>"
 provider "kamatera" {
 }
 
 resource "kamatera_server" "my_server" {
-  name          = "my-server"
-  datacenter_id = "AS"
-  image_id      = "6000C293223080017b150b6f15ccf71c"
-  cpu_type      = "B"
-  cpu_cores     = 1
-  ram_mb        = 1024
-  disk_sizes_gb = [10]
-  billing_cycle = "hourly"
+  name          = var.server_name
+  datacenter_id = var.datacenter_id
+  image_id      = var.image_id
+  cpu_type      = var.cpu_type
+  cpu_cores     = var.cpu_cores
+  ram_mb        = var.ram_mb
+  disk_sizes_gb = var.disk_sizes_gb
+  billing_cycle = var.billing_cycle
 }
