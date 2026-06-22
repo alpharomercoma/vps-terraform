@@ -1,0 +1,24 @@
+# Example variable overrides.
+#
+# Copy this file to `terraform.tfvars` and adjust as needed:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# `terraform.tfvars` is gitignored so your real values are never committed.
+# Most variables have sensible defaults (see variables.tf); `project_id` is required.
+#
+# NOTE: The API token is NOT set here. Export it as an environment variable instead:
+#   export CHERRY_AUTH_TOKEN="<your api token>"   # or CHERRY_AUTH_KEY
+
+project_id    = 123456
+plan          = "B1-1-1gb-20s-shared"
+region        = "LT-Siauliai"
+image         = "ubuntu_22_04"
+hostname      = "cherry-server-1"
+ssh_key_ids   = []
+spot_instance = false
+cycle         = "hourly"
+
+tags = {
+  Name        = "cherry-server-1"
+  Environment = "dev"
+}
