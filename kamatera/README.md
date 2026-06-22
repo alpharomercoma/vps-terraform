@@ -5,6 +5,12 @@ server using Terraform and the official
 [`Kamatera/kamatera`](https://registry.terraform.io/providers/Kamatera/kamatera/latest/docs)
 provider.
 
+> The initial server specification (datacenter, OS image, CPU/RAM/disk sizing and pricing)
+> was worked out with the
+> [Kamatera Server Config Generator](https://kamatera.github.io/kamateratoolbox/serverconfiggen.html)
+> (part of the [Kamatera Toolbox](https://kamatera.github.io/kamateratoolbox/)), then
+> translated into the typed, validated variables in `variables.tf`.
+
 ## Layout
 
 | File                      | Purpose                                                       |
